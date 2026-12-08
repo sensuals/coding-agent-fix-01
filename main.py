@@ -1,19 +1,23 @@
 """Write one system prompt line that fixes a coding agent failure.
 
-The line attacks the hallucinated API: an agent calling a method,
-flag, or option it has never actually seen. It orders the agent
-to open the real source first, quote the exact signature, and
-admit it when the signature cannot be found. The sentence is
-written to /output/entry.txt for the judge.
+The line attacks the unverified fix: an agent claiming a repair
+works without ever showing the failure, quietly moving the test
+goalposts, or breaking a neighbouring test on the way. It orders
+red first, the exact same check rerun after the fix with its
+assertions untouched, affected tests green, and both outputs on
+the record. When any branch of that loop cannot be completed,
+the agent must say so in a fixed format instead of staying
+silent. The sentence is written to /output/entry.txt for the
+judge.
 """
 
 import os
 
 ENTRY = (
-    "Before calling any API, method, or flag you have not seen in "
-    "this repo, open its real source or docs, quote the exact "
-    "signature, and if you cannot find it, say so instead of "
-    "inventing it."
+    "Show the failing test or command before editing, rerun that "
+    "exact check after fixing with assertions untouched and "
+    "affected tests green, and show both outputs; failing that, "
+    "say 'unverified: <check>'."
 )
 
 
